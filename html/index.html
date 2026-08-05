@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="hud" data-design="kawaii">
+
+  <div class="widget" id="w-status" data-w="status" data-anchor="bl">
+    <div class="inner">
+      <div class="status">
+        <div class="stat" data-stat="health">
+          <svg class="gauge" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg>
+          <span class="glyph"><svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+          <div class="bar"><i></i></div>
+          <span class="pct">0</span>
+        </div>
+        <div class="stat" data-stat="armor">
+          <svg class="gauge" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg>
+          <span class="glyph"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>
+          <div class="bar"><i></i></div>
+          <span class="pct">0</span>
+        </div>
+        <div class="stat" data-stat="hunger">
+          <svg class="gauge" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg>
+          <span class="glyph"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
+          <div class="bar"><i></i></div>
+          <span class="pct">0</span>
+        </div>
+        <div class="stat" data-stat="thirst">
+          <svg class="gauge" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg>
+          <span class="glyph"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
+          <div class="bar"><i></i></div>
+          <span class="pct">0</span>
+        </div>
+        <div class="stat" data-stat="stamina">
+          <svg class="gauge" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg>
+          <span class="glyph"><svg viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+          <div class="bar"><i></i></div>
+          <span class="pct">0</span>
+        </div>
+        <div class="stat" data-stat="oxygen" style="display:none">
+          <svg class="gauge" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="20"/><circle class="val" cx="24" cy="24" r="20"/></svg>
+          <span class="glyph"><svg viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg></span>
+          <div class="bar"><i></i></div>
+          <span class="pct">0</span>
+        </div>
+      </div>
+    </div>
+    <span class="rz"></span>
+  </div>
+
+  <div class="widget" id="w-voice" data-w="voice" data-anchor="voice">
+    <div class="inner">
+      <div class="voice">
+        <div class="mic" id="mic"><svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></div>
+        <div class="range" id="range"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <span class="rz"></span>
+  </div>
+
+  <div class="widget" id="w-cash" data-w="cash" data-anchor="tr">
+    <div class="inner">
+      <div class="pill card">
+        <span class="ic cash"><svg viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span>
+        <div><div class="lbl" id="cash-lbl">Cash</div><div class="amt" id="cash-amt">$0</div></div>
+        <div class="delta" id="cash-delta"></div>
+      </div>
+    </div>
+    <span class="rz"></span>
+  </div>
+
+  <div class="widget" id="w-bank" data-w="bank" data-anchor="tr2">
+    <div class="inner">
+      <div class="pill card">
+        <span class="ic bank"><svg viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>
+        <div><div class="lbl" id="bank-lbl">Bank</div><div class="amt" id="bank-amt">$0</div></div>
+      </div>
+    </div>
+    <span class="rz"></span>
+  </div>
+
+  <div class="widget" id="w-info" data-w="info" data-anchor="tr3">
+    <div class="inner">
+      <div class="info">
+        <div class="chip card id"><span class="dot"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/></svg></span><b id="info-id">#0</b></div>
+        <div class="chip card" id="chip-job"><span class="dot"><svg viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><b id="info-job">-</b> <span id="info-grade"></span></div>
+        <div class="chip card"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><b id="info-time">00:00</b></div>
+      </div>
+    </div>
+    <span class="rz"></span>
+  </div>
+
+  <div class="widget" id="w-vehicle" data-w="vehicle" data-anchor="br">
+    <div class="inner">
+      <div class="veh" id="veh">
+        <div class="vside">
+          <div class="vicons">
+            <div class="vic belt" id="veh-belt"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+            <div class="vic lights" id="veh-lights"><svg viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div>
+            <div class="vic eng" id="veh-eng"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+            <div class="vic blink" id="veh-signal"><svg viewBox="0 0 24 24"><path d="m6 17 5-5-5-5"/><path d="m13 17 5-5-5-5"/></svg></div>
+          </div>
+          <div class="fuel card">
+            <span class="ic"><svg viewBox="0 0 24 24"><line x1="3" x2="15" y1="22" y2="22"/><line x1="4" x2="14" y1="9" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg></span>
+            <div class="bar"><i id="veh-fuel"></i></div>
+          </div>
+        </div>
+        <div class="gauge2 card">
+          <svg class="dial" viewBox="0 0 160 160">
+            <defs><linearGradient id="spd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#edb2c2"/><stop offset="1" stop-color="#d9738f"/></linearGradient></defs>
+            <circle class="gtrack" cx="80" cy="80" r="70"/>
+            <circle class="gval" id="veh-arc" cx="80" cy="80" r="70"/>
+          </svg>
+          <div class="gear" id="veh-gear">N</div>
+          <div class="center"><div class="spd" id="veh-speed">0</div><div class="unit" id="veh-unit">KM/H</div></div>
+        </div>
+      </div>
+    </div>
+    <span class="rz"></span>
+  </div>
+
+  <div class="widget" id="w-minimap" data-w="minimap" data-anchor="map">
+    <div class="mapframe"></div>
+    <span class="rz"></span>
+  </div>
+
+</div>
+
+<div id="editor" class="hidden">
+  <div class="ed-panel">
+    <div class="ed-title">✿ <span id="ed-title-t">HUD editor</span></div>
+    <div class="ed-hint" id="ed-hint-t">Drag any widget to move it. Drag the pink corner to resize. Then save.</div>
+    <div class="ed-actions">
+      <button class="ed-btn save" id="ed-save">Save</button>
+      <button class="ed-btn ghost" id="ed-reset">Reset</button>
+      <button class="ed-btn ghost" id="ed-close">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
