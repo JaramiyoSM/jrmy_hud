@@ -73,7 +73,10 @@ Config.Seatbelt = {
 Config.Minimap = {
     hideBars   = true,      -- remove the native GTA health/armour bars from the minimap (no asset needed)
     frame      = true,      -- draw a cute pink frame around the minimap (drag/resize it in /hud to fit)
+    fit        = false,     -- snap the native GTA map to sit exactly inside the pink frame. open /hud, move/resize the frame and the map follows it
     showOnFoot = true,      -- show the minimap while on foot, not only inside a vehicle
     reshape    = false,     -- make the native minimap truly square/circle (needs a mask asset, see README)
     shape      = 'square',  -- 'square' or 'circle' (only used when reshape = true)
+    fitScale   = 1.16,      -- with fit on: how much bigger the map texture is than the frame so it covers it fully. raise a touch if you see empty edges
+    fitOffset  = { x = 0.0, y = 0.0 }, -- with fit on: nudge the map a hair if your resolution needs it (screen fractions)
 }

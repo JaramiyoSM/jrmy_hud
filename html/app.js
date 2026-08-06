@@ -49,6 +49,25 @@ function applyScale() {
   document.documentElement.style.setProperty('--gs', gs.toFixed(3));
 }
 
+let syncQueued = false;
+function syncMinimap() {
+  if (!cfg.minimap || !cfg.minimap.fit || !cfg.minimap.frame) return;
+  const w = $('#w-minimap');
+  if (!w || w.classList.contains('hidden')) return;
+  const f = w.querySelector('.mapframe') || w;
+  const r = f.getBoundingClientRect();
+  const W = window.innerWidth, H = window.innerHeight;
+  if (!W || !H || r.width < 4) return;
+  const bw = parseFloat(getComputedStyle(f).borderTopWidth) || 0;
+  fetchNui('minimap', {
+    x: (r.left + bw) / W,
+    y: (r.top + bw) / H,
+    w: (r.width - 2 * bw) / W,
+    h: (r.height - 2 * bw) / H,
+  });
+}
+function queueSyncMinimap() { if (syncQueued) return; syncQueued = true; requestAnimationFrame(() => { syncQueued = false; syncMinimap(); }); }
+
 function applyVehVisibility() {
   $('#w-vehicle').classList.toggle('hidden', !((cfg.modules && cfg.modules.vehicle) && (vehActive || editing)));
 }
@@ -80,6 +99,7 @@ function onInit(d) {
   layout = loadLayout();
   applyLayout();
   applyVehVisibility();
+  requestAnimationFrame(syncMinimap);
 }
 
 function showDelta(diff) {
@@ -184,8 +204,13 @@ window.addEventListener('mousemove', (e) => {
     const s = Math.max(0.5, Math.min(2, resize.base + dd / 160));
     resize.el.style.setProperty('--s', s.toFixed(3));
   }
+  if ((drag && drag.el.id === 'w-minimap') || (resize && resize.el.id === 'w-minimap')) queueSyncMinimap();
 });
-window.addEventListener('mouseup', () => { if (drag) { drag.el.classList.remove('drag'); drag = null; } resize = null; });
+window.addEventListener('mouseup', () => {
+  const wasMap = (drag && drag.el.id === 'w-minimap') || (resize && resize.el.id === 'w-minimap');
+  if (drag) { drag.el.classList.remove('drag'); drag = null; } resize = null;
+  if (wasMap) syncMinimap();
+});
 
 function closeEditor() { fetchNui('closeEditor'); onEditor({ open: false }); }
 
@@ -201,14 +226,17 @@ $('#ed-save').onclick = () => {
   layout = l;
   saveLayout(l);
   closeEditor();
+  syncMinimap();
 };
 $('#ed-reset').onclick = () => {
   layout = {};
   applyLayout();
+  syncMinimap();
 };
 $('#ed-close').onclick = closeEditor;
 window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing) closeEditor(); });
 window.addEventListener('resize', applyScale);
+window.addEventListener('resize', queueSyncMinimap);
 applyScale();
 
 window.addEventListener('message', (e) => {

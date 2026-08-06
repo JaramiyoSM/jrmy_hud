@@ -300,6 +300,39 @@ CreateThread(function()
     setupMinimap()
 end)
 
+local lastFitRect
+
+local function applyMinimapFit(r)
+    local off = Config.Minimap.fitOffset or {}
+    local x = clamp((r.x or 0.0) + (off.x or 0.0), -0.5, 1.0)
+    local y = clamp((r.y or 0.0) + (off.y or 0.0), -0.5, 1.0)
+    local w = clamp(r.w or 0.15, 0.02, 1.0)
+    local h = clamp(r.h or 0.20, 0.02, 1.0)
+    local scale = Config.Minimap.fitScale or 1.16
+    local by = 1.0 - (y + h)
+    SetMinimapClipType(0)
+    SetMinimapComponentPosition('minimap_mask', 'L', 'B', x, by, w, h)
+    local mw, mh = w * scale, h * scale
+    SetMinimapComponentPosition('minimap', 'L', 'B', x - (mw - w) * 0.5, by - (mh - h) * 0.5, mw, mh)
+    local sw, sh = w * (scale + 0.4), h * (scale + 0.4)
+    SetMinimapComponentPosition('minimap_blur', 'L', 'B', x - (sw - w) * 0.5, by - (sh - h) * 0.5, sw, sh)
+    lastFitRect = r
+end
+
+RegisterNUICallback('minimap', function(d, cb)
+    if Config.Minimap.fit and d and d.w then applyMinimapFit(d) end
+    cb('ok')
+end)
+
+CreateThread(function()
+    while true do
+        Wait(2000)
+        if Config.Minimap.fit and lastFitRect and hudReady then
+            applyMinimapFit(lastFitRect)
+        end
+    end
+end)
+
 local function closeEditor()
     editorOpen = false
     SetNuiFocus(false, false)

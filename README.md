@@ -46,9 +46,14 @@ Under `Config.Minimap`:
 
 - `hideBars` gets rid of the native health/armor bars on the minimap. It's done in
   code, no extra files needed.
-- `frame` is that pink frame around the minimap. It's just a widget, so open
-  `/hud` and drag/resize it onto your minimap (where the minimap sits depends on
-  your resolution, so I left it up to you).
+- `frame` is that pink frame around the minimap. Open `/hud` and drag or resize it
+  wherever you like.
+- `fit` (off by default) snaps the native GTA map to sit exactly inside that pink
+  frame. Turn it on, open `/hud`, and as you move or resize the frame the real
+  minimap follows it (the game draws the map, so this resizes the actual minimap to
+  match your frame). If the map does not cover the frame perfectly, raise `fitScale`
+  a little, and use `fitOffset` to nudge it for your resolution. For perfectly
+  straight corners, also turn on `reshape` (below).
 - `showOnFoot` keeps the minimap up while you're on foot, not only in a car.
 - `reshape` is off by default. If you want the minimap actually cut into a
   square/circle you need a mask `.ytd` in a `stream/` folder (there are free ones
