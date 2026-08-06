@@ -248,8 +248,7 @@ local function setupMinimap()
     if Config.Minimap.hideBars then
         CreateThread(function()
             local mm = RequestScaleformMovie('minimap')
-            SetRadarBigmapEnabled(true, false)
-            Wait(0)
+            while not HasScaleformMovieLoaded(mm) do Wait(0) end
             SetRadarBigmapEnabled(false, false)
             while true do
                 if hudReady then
