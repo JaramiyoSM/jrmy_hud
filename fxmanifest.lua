@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'jrmy_hud'
 author 'Jaramiyo'
-version '1.1.0'
+version '1.1.1'
 description 'Cute cacao + rose HUD by Jaramiyo (status, money, info, vehicle)'
 
 shared_scripts {

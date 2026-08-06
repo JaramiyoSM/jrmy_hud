@@ -306,16 +306,15 @@ local function applyMinimapFit(r)
     local off = Config.Minimap.fitOffset or {}
     local x = clamp((r.x or 0.0) + (off.x or 0.0), -0.5, 1.0)
     local y = clamp((r.y or 0.0) + (off.y or 0.0), -0.5, 1.0)
-    local w = clamp(r.w or 0.15, 0.02, 1.0)
-    local h = clamp(r.h or 0.20, 0.02, 1.0)
-    local scale = Config.Minimap.fitScale or 1.16
+    local w = clamp(r.w or 0.111, 0.02, 1.0)
+    local h = clamp(r.h or 0.159, 0.02, 1.0)
+    local ms = Config.Minimap.fitScale or 1.0
     local by = 1.0 - (y + h)
+    local sx, sy = w / 0.111, h / 0.159
     SetMinimapClipType(0)
     SetMinimapComponentPosition('minimap_mask', 'L', 'B', x, by, w, h)
-    local mw, mh = w * scale, h * scale
-    SetMinimapComponentPosition('minimap', 'L', 'B', x - (mw - w) * 0.5, by - (mh - h) * 0.5, mw, mh)
-    local sw, sh = w * (scale + 0.4), h * (scale + 0.4)
-    SetMinimapComponentPosition('minimap_blur', 'L', 'B', x - (sw - w) * 0.5, by - (sh - h) * 0.5, sw, sh)
+    SetMinimapComponentPosition('minimap', 'L', 'B', x - 0.0245 * sx, by - 0.028 * sy, 0.150 * sx * ms, 0.18889 * sy * ms)
+    SetMinimapComponentPosition('minimap_blur', 'L', 'B', x - 0.05 * sx, by - 0.008 * sy, 0.266 * sx, 0.237 * sy)
     lastFitRect = r
 end
 
